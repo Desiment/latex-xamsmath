@@ -194,7 +194,9 @@
 % Usage:
 %   z \in \C
 
-\newmathcommand{\C}{\bbstruct{C}}
+% Recent polyglossia loads cyrl2uni.def, which already defines a text accent \C.
+% Install our math meaning whether or not that text meaning exists; retain it.
+\declaremathcommand{\C}{\bbstruct{C}}
 
 % -----------------------------------------------------------------------------
 % User Commands

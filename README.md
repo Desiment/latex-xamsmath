@@ -62,6 +62,25 @@ your-project/
 └── main.tex
 ```
 
+## Regression checks
+
+Run the complex-number command check with LuaLaTeX, both without a pre-existing
+`\C` and with the text accent declared by recent `polyglossia`/`cyrl2uni.def`:
+
+```bash
+build_dir=$(mktemp -d "${TMPDIR:-/tmp}/xamsmath-tests.XXXXXX")
+TEXINPUTS="$PWD//:" lualatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
+  -output-directory="$build_dir" -jobname=c-absent tests/c-compatibility.tex
+TEXINPUTS="$PWD//:" lualatex -no-shell-escape -halt-on-error -interaction=nonstopmode \
+  -output-directory="$build_dir" -jobname=c-accent \
+  '\def\CCompatibilityExistingAccent{1}\input{tests/c-compatibility.tex}'
+```
+
+Both runs must exit successfully and print `C-COMPATIBILITY-PASS`. The second
+also checks that the original text accent is preserved. These checks reproduce
+the relevant accent declaration on older TeX installations; they do not replace
+a full build with the target TeX Live image.
+
 ## ToDo
 - [x] Split examples and move them in examples directory
 - [x] Extend examples and ensure that each example has code snippet before it (in rendered PDF)

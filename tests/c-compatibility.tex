@@ -1,0 +1,34 @@
+% Run once normally and once with \def\CCompatibilityExistingAccent{1}.
+% The accent matches cyrl2uni.def v0.3, loaded by recent Russian polyglossia.
+\documentclass{article}
+\usepackage{fontspec}
+\setmainfont{CMU Serif}
+
+\ifdefined\CCompatibilityExistingAccent
+  \DeclareTextAccent{\C}{TU}{"030F}
+  \let\CCompatibilitySavedAccent\C
+\fi
+
+\usepackage[all]{xamsmath}
+\XAMSMathLoadPlugin{algebra}
+
+\newcommand{\CCompatibilityExpectedMath}{\bbstruct{C}}
+\expandafter\ifx\csname Math C\endcsname\CCompatibilityExpectedMath
+\else
+  \errmessage{The mathematical C definition was not installed}
+\fi
+
+\ifdefined\CCompatibilityExistingAccent
+  \expandafter\ifx\csname Text C\endcsname\CCompatibilitySavedAccent
+  \else
+    \errmessage{The original text accent was not preserved}
+  \fi
+\fi
+
+\begin{document}
+Complex numbers: $z\in\C$.
+\ifdefined\CCompatibilityExistingAccent
+  Text accent: \C{a}.
+\fi
+\typeout{C-COMPATIBILITY-PASS}
+\end{document}
